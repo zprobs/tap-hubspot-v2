@@ -1,0 +1,27 @@
+[MAIN]
+py-version = 3.9
+
+[FORMAT]
+max-line-length = 120
+
+[MESSAGES CONTROL]
+disable =
+    # Constructors take their collaborators positionally, as tap-hubspot's do.
+    too-many-positional-arguments,
+    # Docstrings go where a name doesn't say enough, not on every module, class and function.
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    # Messages are built with str.format and %-style throughout, and logging needs %-style.
+    consider-using-f-string,
+    # Size heuristics: the sync, baseline and gap steps keep their state and branches in one place.
+    too-many-arguments,
+    too-many-locals,
+    too-many-branches,
+    too-many-statements,
+    too-many-return-statements,
+    too-many-instance-attributes,
+    too-many-boolean-expressions,
+    too-few-public-methods,
+    # Only flags constructors that store the same collaborators.
+    duplicate-code,
