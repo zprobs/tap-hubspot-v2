@@ -1,0 +1,12 @@
+{
+  "client_id": "your-app-client-id",
+  "client_secret": "your-app-client-secret",
+  "refresh_token": "the-refresh-token-for-the-portal",
+  "portal_id": 12345678,
+  "max_run_seconds": 3600,
+  "continuous": false,
+  "rest_poll_interval_seconds": 3600,
+  "start_date": "2026-01-01T00:00:00Z",
+  "poll_interval_seconds": 30,
+  "delete_unused_subscriptions": true
+}
