@@ -83,29 +83,3 @@ first open question below the deciding one.
    connections. Otherwise Stitch has to block a second connection per portal.
    With it `false`, a deselected stream's subscriptions stay on the server and
    keep recording events the tap never reads.
-
-## Open questions for HubSpot
-
-1. **Gates for Stitch's app.** List-membership and GDPR-deletion subscriptions
-   are gated. We expect bulk snapshots to be available once they reach GA.
-   Stitch's app needs bulk snapshots enabled: an object stream's baseline is
-   only taken with one, and without it the run fails (journal changes still
-   flow meanwhile). Bulk snapshots replace polling the CRM API, which is
-   expensive. A connection that needs more than 2 a day per object type has
-   its limit raised by HubSpot.
-2. **Public docs.** They don't cover bulk snapshots, the association, list
-   membership, merge or GDPR event shapes, or how expired offsets behave.
-3. **Event subscriptions.** The `EVENT` subscription type isn't implemented, so
-   email events, campaigns, workflows and forms still need REST.
-4. **Association labels.** Association events carry `associationTypeId` but no
-   label. A label-definitions stream would close this.
-5. **A bulk association export.** There is no bulk snapshot for associations,
-   so every recovery after a gap reads every record's associations through CRM
-   v4 one batch at a time: one batch read per selected to-type for every 100 to
-   1,000 records.
-6. **The cleared-value gap.** A value cleared while a bulk snapshot export
-   runs could come back, because the export's rows are older than the clear.
-   The tap now remembers the clears the journal delivers during a baseline (up
-   to 50,000) and drops the baseline values they would bring back. Past that
-   cap the gap remains (see [CONTRACT.md](CONTRACT.md)). The export's read time
-   on each event would close it without the cap.
